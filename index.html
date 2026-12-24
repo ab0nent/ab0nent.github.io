@@ -58,16 +58,13 @@ a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .role{color:var(--soft);font-size:17px;line-height:1.3}
 .tools{display:flex;align-items:center;gap:20px}
-.theme{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--panel)}
+.theme{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:inherit;padding:0;cursor:pointer}
 .theme[hidden]{display:none}
 .theme:hover{border-color:var(--dim)}
-.theme:focus-within{outline:2px solid var(--green);outline-offset:3px}
+.theme:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.theme select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
-.theme option{color:var(--ink);background:var(--panel)}
-.sun,.moon{display:none}
-[data-theme=light] .sun,[data-theme=dark] .moon{display:block}
-[data-theme] .auto{display:none}
+.theme .sun,.theme.dark .moon{display:none}
+.theme.dark .sun{display:block}
 .top nav{display:flex;gap:24px;color:var(--soft)}
 .top nav a:hover{color:var(--ink)}
 .me{font-size:clamp(26px,2.8vw,34px);font-weight:650;letter-spacing:-.035em;line-height:1.1}
@@ -200,12 +197,10 @@ footer .links{margin:0}
     <div><a class="me" href="/">Oleksandr Demchenko</a><p class="role">Senior Full-Stack Engineer in Poland</p></div>
     <div class="tools">
       <nav aria-label="Sections"><a href="#work">Work</a><a href="#career">Career</a></nav>
-      <div class="theme" id="theme" title="Theme" hidden>
-        <svg class="auto" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>
+      <button type="button" class="theme" id="theme" hidden>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
-        <select aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
-      </div>
+      </button>
     </div>
   </div>
   <div class="hero">
@@ -337,14 +332,23 @@ footer .links{margin:0}
 </footer>
 
 <script>
+/* Theme button: follows the system until clicked; clicking back to the system's own theme follows it again */
 (function(){
-  var box=document.getElementById('theme'),pick=box.querySelector('select');
-  pick.value=document.documentElement.dataset.theme||'system';
-  box.hidden=false;
-  pick.addEventListener('change',function(){
-    setTheme(pick.value);
-    try{pick.value==='system'?localStorage.removeItem('theme'):localStorage.setItem('theme',pick.value)}catch(e){}
+  var btn=document.getElementById('theme'),sys=matchMedia('(prefers-color-scheme: dark)');
+  function isDark(){var t=document.documentElement.dataset.theme;return t?t==='dark':sys.matches}
+  function draw(){
+    btn.classList.toggle('dark',isDark());
+    btn.title='Switch to '+(isDark()?'light':'dark')+' theme';
+    btn.setAttribute('aria-label',btn.title);
+  }
+  btn.addEventListener('click',function(){
+    var dark=!isDark(),pick=dark===sys.matches?null:dark?'dark':'light';
+    setTheme(pick);
+    try{pick?localStorage.setItem('theme',pick):localStorage.removeItem('theme')}catch(e){}
+    draw();
   });
+  sys.addEventListener('change',draw);
+  draw();btn.hidden=false;
 })();
 
 /* Delivery panel: plays through the stages while on screen; picking a stage or pausing stops it */
