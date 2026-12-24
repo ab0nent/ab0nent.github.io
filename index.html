@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <script>
+document.documentElement.classList.add('js');
 /* Saved theme, applied before the page paints. No saved choice means follow the system. */
 function setTheme(t){
   var d=document.documentElement;
@@ -50,7 +51,7 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:620;line-height:1.1;letter-spaci
 h3{font-size:17px;font-weight:650;letter-spacing:-.01em}
 a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--dim)}
 a:hover{text-decoration-color:currentColor}
-a:focus-visible,pre:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .soft{color:var(--soft)}
 
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:26px 0}
@@ -97,14 +98,36 @@ section{padding-block:clamp(64px,8vw,112px) 0}
 .proj h2{font-size:clamp(28px,3vw,34px)}
 .proj p{color:var(--soft);margin-top:12px}
 .go{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:650}
-pre{margin:16px 0 0;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace}
 
 .gap{margin-top:36px}
-.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:36px 22px 0}
-.flow li{position:relative;padding-top:30px;font-weight:650;font-size:18px}
-.flow li::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--green)}
-.flow li:not(:last-child)::after{content:"";position:absolute;left:14px;right:0;top:6px;height:2px;background:var(--link)}
-.gain{display:grid;grid-template-columns:auto minmax(0,34em);gap:clamp(28px,6vw,88px);align-items:end;padding:44px 22px 32px}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:26px 22px 0}
+.flow li{position:relative}
+.flow li::before,.flow li::after{content:"";position:absolute;left:14px;right:0;top:16px;height:2px;background:var(--link);transform-origin:0 0}
+.flow li::after{background:var(--green);transform:scaleX(0)}
+.flow li:last-child::before,.flow li:last-child::after{opacity:0}
+.flow li.done::after{transform:none}
+.flow button{position:relative;z-index:1;display:block;width:100%;min-height:56px;padding:30px 0 0;border:0;background:none;color:var(--dim);font:inherit;font-size:18px;font-weight:650;line-height:1.4;text-align:left;cursor:pointer}
+.flow button::before{content:"";position:absolute;left:0;top:10px;width:14px;height:14px;border-radius:50%;background:var(--idle);transition:background-color .3s,box-shadow .3s}
+.flow .done button::before,.flow [aria-selected=true]::before{background:var(--green)}
+.flow [aria-selected=true]::before{box-shadow:0 0 0 5px color-mix(in srgb,var(--green) 24%,transparent)}
+.flow [aria-selected=true],.flow button:hover{color:var(--ink)}
+.stages button:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.panes{display:grid;padding:24px 22px 0}
+.pane{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.js .pane{grid-area:1/1;visibility:hidden}.js .pane.on{visibility:visible}
+html:not(.js) .pane+.pane{margin-top:28px}
+.scene{align-self:stretch;min-height:178px;padding:14px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;line-height:1.5}
+.scene p+p{margin-top:7px}
+.scene .file{color:var(--dim);font-size:14px}
+.scene b{font-weight:650}.scene i{font-style:normal;font-weight:700;color:var(--green)}
+.code p:not(.file){margin-top:3px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.say h3{font-size:22px;letter-spacing:-.025em}
+.say p{margin-top:8px;color:var(--soft)}.say b{color:var(--ink);font-weight:650}
+.say .who{padding-left:14px;border-left:2px solid var(--green)}
+.under{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;margin:10px 22px 0;color:var(--dim);font-size:15px}
+.play{min-height:44px;padding:0 4px;border:0;background:none;color:var(--soft);font:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--dim);cursor:pointer}
+.play:hover{color:var(--ink)}
+.gain{display:grid;grid-template-columns:auto minmax(0,34em);gap:clamp(28px,6vw,88px);align-items:end;margin-top:14px;border-top:1px solid var(--line);padding:32px 22px}
 .help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:36px}
 .help li{border-top:1px solid var(--line);padding-top:18px}
 .help h3{font-size:20px}.help p{color:var(--soft);margin-top:8px}
@@ -127,11 +150,16 @@ footer .links{margin:0}
 .proj,.two,.gain,.help{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
-.flow{grid-template-columns:minmax(0,1fr);padding:22px 16px 0}
 .top nav{display:none}.role{font-size:15px}
-.flow li{--from:scaleY(0);padding:0 0 18px 32px;line-height:1.2}
-.flow li::before{top:4px}
-.flow li:not(:last-child)::after{left:6px;right:auto;top:18px;width:2px;height:calc(100% - 14px)}
+.flow{padding:12px 16px 0}
+.flow button{min-height:44px;padding:0}
+.flow button::before{top:15px}.flow li::before,.flow li::after{top:21px}
+.flow button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.panes{padding:8px 16px 0}
+.pane{grid-template-columns:minmax(0,1fr);align-content:start;align-items:start}
+.scene{align-self:start;width:100%;min-height:196px;padding-inline:14px}
+.code p:not(.file){font-size:13px}
+.under{margin-inline:16px;font-size:14px}
 .gain{padding:20px 16px 24px}
 .win{--h:70px}
 .log{padding-inline:14px}.log svg{left:4px}
@@ -148,19 +176,20 @@ footer .links{margin:0}
 .shot:hover{transform:translateY(-3px);border-color:var(--dim)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
-/* Motion: work moves through the delivery stages once; the career graph draws from 2008 up as it scrolls in */
+/* Motion: one example feature moves through the delivery stages; the career graph draws from 2008 up as it scrolls in */
 @media(prefers-reduced-motion:no-preference){
-.flow li{--d:calc(.3s + var(--i)*.38s)}
-.flow li::before{animation:dot .5s var(--d) backwards}
-.flow li::after{transform-origin:0 0;animation:line .38s calc(var(--d) + .12s) linear backwards}
+.playing li.on::after{animation:fill 5.5s linear forwards paused}
+.playing.run li.on::after{animation-play-state:running}
+.js .pane.on .scene p:not(.file){animation:rise .4s calc(.15s + var(--n)*.28s) backwards}
+.js .pane.on .who{animation:rise .5s 1.5s backwards}
 @supports(animation-timeline:view()){
 .log{view-timeline:--log}
 .draw{stroke-dasharray:1;animation:draw linear both;animation-timeline:--log;animation-range:entry 25% entry 100%}
 .d2{animation-range:entry 30% entry 60%}.d3{animation-range:entry 75% entry 100%}
 }
 }
-@keyframes dot{from{background:var(--idle);transform:scale(.7)}60%{background:var(--green);transform:scale(1.35)}}
-@keyframes line{from{transform:var(--from,scaleX(0))}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 </style>
 </head>
@@ -192,9 +221,36 @@ footer .links{margin:0}
 <main class="in">
   <div class="win">
     <div class="bar"><strong>AI across software delivery</strong><span>at Hitachi</span></div>
-    <ol class="flow">
-      <li style="--i:0">Plan</li><li style="--i:1">Code</li><li style="--i:2">Review</li><li style="--i:3">Test</li><li style="--i:4">Document</li><li style="--i:5">Release</li>
-    </ol>
+    <div class="stages" id="stages">
+      <ol class="flow" role="tablist" aria-label="Delivery stages"><li role="presentation"><button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true"><span>Plan</span></button></li><li role="presentation"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false"><span>Code</span></button></li><li role="presentation"><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false"><span>Review</span></button></li><li role="presentation"><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false"><span>Test</span></button></li><li role="presentation"><button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false"><span>Document</span></button></li><li role="presentation"><button type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false"><span>Release</span></button></li></ol>
+      <div class="panes">
+        <div class="pane on" role="tabpanel" id="p0" aria-labelledby="t0">
+          <div class="scene"><p class="file">Tasks</p><p style="--n:0"><b>1</b> Add a CSV endpoint to the reports API</p><p style="--n:1"><b>2</b> Add an Export button to the report page</p><p style="--n:2"><b>3</b> Test access rights and large reports</p></div>
+          <div class="say"><h3>Plan</h3><p><b>The agent</b> splits a feature request into small, ordered tasks.</p><p class="who"><b>A person</b> approves the plan before any code is written.</p></div>
+        </div>
+        <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1">
+          <div class="scene code"><p class="file">reports.controller.ts</p><p style="--n:0"><i>+</i> @Get(':id/export')</p><p style="--n:1"><i>+</i> exportCsv(@Param('id') id: string) {</p><p style="--n:2"><i>+</i>   return this.reports.toCsv(id);</p><p style="--n:3"><i>+</i> }</p></div>
+          <div class="say"><h3>Code</h3><p><b>The agent</b> writes the first version, following the team’s standards.</p><p class="who"><b>A person</b> checks that the change does only what was planned.</p></div>
+        </div>
+        <div class="pane" role="tabpanel" id="p2" aria-labelledby="t2">
+          <div class="scene"><p class="file">Pull request</p><p style="--n:0"><b>reports.service.ts</b></p><p style="--n:1">This loads the whole report into memory.</p><p style="--n:2">Suggestion: stream the rows instead.</p></div>
+          <div class="say"><h3>Review</h3><p><b>The agent</b> comments on the pull request, with a reason for each point.</p><p class="who"><b>A person</b> decides what to change and what to merge.</p></div>
+        </div>
+        <div class="pane" role="tabpanel" id="p3" aria-labelledby="t3">
+          <div class="scene"><p class="file">Test run</p><p style="--n:0"><i>✓</i> exports every row</p><p style="--n:1"><i>✓</i> escapes commas and quotes</p><p style="--n:2"><i>✓</i> refuses users without access</p></div>
+          <div class="say"><h3>Test</h3><p><b>The agent</b> writes tests for normal use and for the risky cases.</p><p class="who"><b>A person</b> checks that the tests cover what could really go wrong.</p></div>
+        </div>
+        <div class="pane" role="tabpanel" id="p4" aria-labelledby="t4">
+          <div class="scene"><p class="file">User guide</p><p style="--n:0"><b>Export a report</b></p><p style="--n:1">Open the report and choose Export.</p><p style="--n:2">The CSV file downloads straight away.</p></div>
+          <div class="say"><h3>Document</h3><p><b>The agent</b> updates the guide to match what was built.</p><p class="who"><b>A person</b> corrects it and makes sure it’s clear.</p></div>
+        </div>
+        <div class="pane" role="tabpanel" id="p5" aria-labelledby="t5">
+          <div class="scene"><p class="file">Release notes</p><p style="--n:0"><b>New</b> Export any report as a CSV file</p><p style="--n:1"><b>Better</b> Large reports use less memory</p></div>
+          <div class="say"><h3>Release</h3><p><b>The agent</b> drafts the release notes from the merged work.</p><p class="who"><b>A person</b> gives the final approval to release.</p></div>
+        </div>
+      </div>
+      <div class="under"><p>Invented example: exporting a report</p><button type="button" class="play" hidden>Pause</button></div>
+    </div>
     <div class="gain">
       <p class="fig"><small>up to</small>75%<small>less time on routine engineering tasks</small></p>
       <p class="soft">Reusable agents and skills support every stage. Each one has clear limits, shared prompt standards and points where a person decides.</p>
@@ -214,10 +270,9 @@ footer .links{margin:0}
     <article class="proj">
       <a class="shot" href="https://github.com/ab0nent/grove"><img src="grove.svg" width="1848" height="1075" loading="lazy" alt="Grove’s Log tab in a terminal, with a branch tree, commit graph and commit details"></a>
       <div>
-        <h2>Grove, a Git workspace for the terminal</h2>
-        <p>An open-source tool with an IDE-style commit graph, hunk-level commits and rebase. An optional local model drafts commit messages, and every write is confirmed first.</p>
-        <p>Co-created with Dmytro Demchenko and built in Python with AI coding agents. I focused on product design, safety rules and testing.</p>
-        <pre><code>uvx --from git+https://github.com/ab0nent/grove grove</code></pre>
+        <h2>Grove, built with AI coding agents</h2>
+        <p>An open-source Git workspace for the terminal, co-created with Dmytro Demchenko. AI agents wrote the Python code; I focused on product design, safety rules and testing.</p>
+        <p>An optional local AI model drafts commit messages, and nothing is written to your repository until you confirm it.</p>
         <a class="go" href="https://github.com/ab0nent/grove">See Grove on GitHub</a>
       </div>
     </article>
@@ -290,6 +345,37 @@ footer .links{margin:0}
     setTheme(pick.value);
     try{pick.value==='system'?localStorage.removeItem('theme'):localStorage.setItem('theme',pick.value)}catch(e){}
   });
+})();
+
+/* Delivery panel: plays through the stages while on screen; picking a stage or pausing stops it */
+(function(){
+  var box=document.getElementById('stages'),flow=box.querySelector('.flow'),panes=box.querySelector('.panes'),
+      tabs=[].slice.call(flow.querySelectorAll('button')),pane=[].slice.call(panes.children),
+      play=box.querySelector('.play'),still=matchMedia('(prefers-reduced-motion: reduce)'),
+      now=0,playing=false,seen=false,held=false;
+  function show(i){
+    now=(i+tabs.length)%tabs.length;
+    tabs.forEach(function(t,k){
+      t.setAttribute('aria-selected',k===now);t.tabIndex=k===now?0:-1;
+      t.parentNode.className=k<now?'done':k===now?'on':'';
+      pane[k].classList.toggle('on',k===now);
+    });
+  }
+  function run(){flow.classList.toggle('playing',playing);flow.classList.toggle('run',playing&&seen&&!held);play.textContent=playing?'Pause':'Play'}
+  function set(p){playing=p&&!still.matches;play.hidden=still.matches;run()}
+  flow.addEventListener('animationend',function(e){if(e.animationName==='fill'&&playing)show(now+1)});
+  tabs.forEach(function(t,k){t.addEventListener('click',function(){set(false);show(k)})});
+  flow.addEventListener('keydown',function(e){
+    var to={ArrowRight:now+1,ArrowLeft:now-1,Home:0,End:tabs.length-1}[e.key];
+    if(to===undefined)return;
+    e.preventDefault();set(false);show(to);tabs[now].focus();
+  });
+  play.addEventListener('click',function(){set(!playing)});
+  panes.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){held=true;run()}});
+  panes.addEventListener('pointerleave',function(){held=false;run()});
+  still.addEventListener('change',function(){set(!still.matches)});
+  new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;run()},{threshold:.35}).observe(box);
+  show(0);set(true);
 })();
 </script>
 
