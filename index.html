@@ -92,6 +92,16 @@ section{padding-block:clamp(64px,8vw,112px) 0}
 .proj{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);display:block}
 .shot img{display:block;width:100%;height:auto}
+.shot{position:relative}
+.tour{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px 0 20px;border-radius:99px;background:#fafafa;color:#09090b;font-weight:650;white-space:nowrap;box-shadow:0 6px 28px #0009}
+.tour svg{width:20px;height:20px;fill:#059669}
+.film{width:min(1280px,calc(100vw - 32px),calc((100dvh - 110px)*16/9));max-width:none;max-height:none;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);color:var(--ink)}
+.film::backdrop{background:#000c}
+.film .bar{align-items:center;padding:4px 10px 4px 22px}
+.film .shut{min-height:44px;padding:0 12px;border:0;background:none;color:var(--soft);font:inherit;font-weight:650;cursor:pointer}
+.film .shut:hover{color:var(--ink)}
+.film .shut:focus-visible{outline:2px solid var(--green);outline-offset:-3px;border-radius:8px}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .proj h2{font-size:clamp(28px,3vw,34px)}
 .proj p{color:var(--soft);margin-top:12px}
 .go{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:650}
@@ -263,7 +273,7 @@ footer .links{margin:0}
 
   <section id="work">
     <article class="proj">
-      <a class="shot" href="https://github.com/ab0nent/grove"><img src="grove.svg" width="1848" height="1075" loading="lazy" alt="Grove’s Log tab in a terminal, with a branch tree, commit graph and commit details"></a>
+      <a class="shot" id="watch" href="grove-walkthrough.mp4"><img src="grove.svg" width="1848" height="1075" loading="lazy" alt="Grove’s Log tab in a terminal, with a branch tree, commit graph and commit details"><span class="tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Watch the 4-minute tour</span></a>
       <div>
         <h2>Grove, built with AI coding agents</h2>
         <p>An open-source Git workspace for the terminal, co-created with Dmytro Demchenko. AI agents wrote the Python code; I focused on product design, safety rules and testing.</p>
@@ -331,6 +341,11 @@ footer .links{margin:0}
   </div>
 </footer>
 
+<dialog class="film" id="film" aria-labelledby="film-title">
+  <div class="bar"><strong id="film-title">Grove walkthrough</strong><button type="button" class="shut">Close</button></div>
+  <video src="grove-walkthrough.mp4" width="1920" height="1080" controls playsinline preload="none"></video>
+</dialog>
+
 <script>
 /* Theme button: follows the system until clicked; clicking back to the system's own theme follows it again */
 (function(){
@@ -349,6 +364,21 @@ footer .links{margin:0}
   });
   sys.addEventListener('change',draw);
   draw();btn.hidden=false;
+})();
+
+/* Grove video: opens in a large player and downloads only then; without scripts the link opens the file itself */
+(function(){
+  var link=document.getElementById('watch'),film=document.getElementById('film'),video=film.querySelector('video');
+  if(!film.showModal)return;
+  link.setAttribute('aria-haspopup','dialog');
+  link.addEventListener('click',function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();film.showModal();
+    var p=video.play();if(p)p.catch(function(){});
+  });
+  film.querySelector('.shut').addEventListener('click',function(){film.close()});
+  film.addEventListener('click',function(e){if(e.target===film)film.close()});
+  film.addEventListener('close',function(){video.pause()});
 })();
 
 /* Delivery panel: plays through the stages while on screen; picking a stage or pausing stops it */

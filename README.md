@@ -8,6 +8,7 @@ The source of the personal site at **<https://developer.org.ua>**: Oleksandr Dem
 | ------------ | ------------------------------------------------------------ |
 | `index.html` | The whole site: one self-contained page with its own styles and scripts. |
 | `grove.svg`  | Image for the [Grove](https://github.com/ab0nent/grove) section. |
+| `grove-walkthrough.mp4` | Narrated Grove tour with built-in captions, opened from the Grove image. |
 | `CNAME`      | Tells GitHub Pages to serve the site on `developer.org.ua`.  |
 
 There is no build step and no dependencies.
