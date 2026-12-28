@@ -198,6 +198,16 @@ footer .links{margin:0}
 @keyframes fill{from{transform:scaleX(0)}to{transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.proj+.proj{margin-top:clamp(56px,7vw,96px)}
+.proj.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.flip .shot{order:1}
+.peek{aspect-ratio:1848/1075;padding:clamp(20px,3vw,36px) 20px 0}
+.peek img{aspect-ratio:auto;width:min(362px,100%);margin:auto}
+.peek .dark{display:none}
+:root[data-theme=dark] .peek .light{display:none}
+:root[data-theme=dark] .peek .dark{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .peek .light{display:none}:root:not([data-theme=light]) .peek .dark{display:block}}
+@media(max-width:820px){.proj.flip{grid-template-columns:minmax(0,1fr)}.flip .shot{order:0}}
 </style>
 </head>
 <body>
@@ -279,6 +289,15 @@ footer .links{margin:0}
         <p>An open-source Git workspace for the terminal, co-created with Dmytro Demchenko. AI agents wrote the Python code; I focused on product design, safety rules and testing.</p>
         <p>An optional local AI model drafts commit messages, and nothing is written to your repository until you confirm it.</p>
         <a class="go" href="https://github.com/ab0nent/grove">See Grove on GitHub</a>
+      </div>
+    </article>
+    <article class="proj flip">
+      <a class="shot peek" href="candlemark/"><img class="light" src="candlemark/images/now-light.png" width="362" height="623" loading="lazy" alt="Candlemark’s window with today’s cost, both Claude limits and the open sessions"><img class="dark" src="candlemark/images/now-dark.png" width="362" height="623" loading="lazy" alt="Candlemark’s window with today’s cost, both Claude limits and the open sessions"></a>
+      <div>
+        <h2>Candlemark, your Claude limits in the Mac menu bar</h2>
+        <p>A candle that burns down as you use your 5‑hour limit. A click shows what each Claude Code session costs, with history and tips for spending less.</p>
+        <p>Your sessions stay on your Mac, with no account and no tracking.</p>
+        <a class="go" href="candlemark/">See Candlemark</a>
       </div>
     </article>
   </section>

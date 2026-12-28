@@ -10,6 +10,7 @@ The source of the personal site at **<https://developer.org.ua>**: Oleksandr Dem
 | `grove.svg`  | Image for the [Grove](https://github.com/ab0nent/grove) section. |
 | `grove-walkthrough.mp4` | Narrated Grove tour with built-in captions, opened from the Grove image. |
 | `quiz-tutor/` | Privacy policy and support pages of the Quiz Tutor iPhone app. Copied from `docs/` in its own repository: edit them there. |
+| `candlemark/` | Page, download and update feed of the Candlemark Mac app. `make release` in its own repository writes `Candlemark.dmg`, `appcast.xml` and `updates/`: don't edit those here. |
 | `CNAME`      | Tells GitHub Pages to serve the site on `developer.org.ua`.  |
 
 There is no build step and no dependencies.

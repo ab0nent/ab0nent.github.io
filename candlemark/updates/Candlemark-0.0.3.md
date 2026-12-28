@@ -1,0 +1,3 @@
+- Your Claude limits now appear by themselves. Candlemark asks Claude Code for them in the background, with your sign-in and no tokens, and changes none of its settings. You can turn this off in Settings.
+- The step in Claude Code's status line is now a separate option. If you already use it, it stays on.
+- The installer has a new window.

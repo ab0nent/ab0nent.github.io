@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Candlemark: your Claude limits in the Mac menu bar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Mac menu bar app that shows how much of your Claude limits is left and what each Claude Code session costs.">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<script>/* The theme chosen on the home page. */
+try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=t==='dark'?'#09090b':'#fafafa'})}}catch(e){}</script>
+<link rel="canonical" href="https://developer.org.ua/candlemark/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Candlemark">
+<meta property="og:description" content="See your Claude limits before you reach them, in the Mac menu bar.">
+<meta property="og:url" content="https://developer.org.ua/candlemark/">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+/* Colors and type match the home page. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fafafa,#09090b);--panel:light-dark(#fff,#131316);--line:light-dark(#dcdce2,#2c2c32);
+--ink:light-dark(#09090b,#fafafa);--soft:light-dark(#4b4b55,#b4b4bc);--dim:light-dark(#686872,#92929c);
+--flame:light-dark(#b4540a,#ffa928);--press:light-dark(#2e2e35,#dcdce0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul{list-style:none}
+.in{max-width:1160px;margin:auto;padding-inline:max(20px,3vw)}
+h1{font-size:clamp(38px,5.2vw,60px);font-weight:650;line-height:1.05;letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:clamp(27px,3vw,36px);font-weight:620;line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+h3{font-size:19px;font-weight:650;letter-spacing:-.015em}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--dim)}
+a:hover{text-decoration-color:currentColor}
+a:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+img.dark{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) img.light{display:none}:root:not([data-theme=light]) img.dark{display:block}}
+:root[data-theme=dark] img.light{display:none}
+:root[data-theme=dark] img.dark{display:block}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:26px}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap}
+.name{gap:12px;font-size:24px;font-weight:650;letter-spacing:-.03em}
+.name img{flex:none}
+.by{color:var(--soft)}
+.by:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center;padding-block:clamp(36px,5vw,64px) 0}
+.lead{color:var(--soft);font-size:19px;max-width:32em;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:30px;padding:0 28px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:650;text-decoration:none}
+.btn:hover{background:var(--press)}
+.fine{color:var(--dim);font-size:15px;margin-top:14px}
+.hero .app,.part .app{justify-self:center}
+section{padding-top:clamp(64px,8vw,108px)}
+.states{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:34px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.states li{padding:26px 24px 28px}
+.states li+li{border-left:1px solid var(--line)}
+.film{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:34px;border:1px solid var(--line);border-radius:14px;background:#0b0e13}
+.film:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
+.mb{display:flex;align-items:center;height:40px;margin-bottom:18px}
+.mb img{height:34px;width:auto}
+.states p,.part p,.facts p,.facts li,.steps li{color:var(--soft)}
+.states p{margin-top:4px;font-size:16px;line-height:1.5}
+.part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.part p{margin-top:14px;max-width:32em}
+.part.flip .app{order:-1}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px)}
+.facts p{margin-top:14px}
+.steps{margin-top:16px;padding-left:1.3em}
+.steps li{padding-left:6px}
+.steps li+li{margin-top:8px}
+.steps li::marker{color:var(--ink);font-weight:650}
+.steps b{color:var(--ink);font-weight:650}
+footer.in{margin-top:clamp(64px,8vw,108px);padding-bottom:44px;color:var(--dim);font-size:15px}
+footer p:first-child{border-top:1px solid var(--line);padding-top:28px}
+@media(max-width:860px){
+.hero,.part,.facts{grid-template-columns:minmax(0,1fr)}
+.part.flip .app{order:0}
+.states{grid-template-columns:repeat(2,minmax(0,1fr))}
+.states li:nth-child(3){border-left:0}
+.states li:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:460px){.states li{padding:20px 16px 22px}.by span{display:none}.by{font-size:15px}.name{font-size:21px;gap:9px}.name img{width:30px;height:30px}}
+</style>
+</head>
+<body>
+<header class="in top">
+  <a class="name" href="./"><img src="images/logo.svg" width="36" height="36" alt="">Candlemark</a>
+  <a class="by" href="/"><span>By&nbsp;</span>Oleksandr Demchenko</a>
+</header>
+<main class="in">
+  <div class="hero">
+    <div>
+      <h1>See your Claude limits before you reach them</h1>
+      <p class="lead">Candlemark is a candle in your Mac’s menu bar. It burns down as you use your 5‑hour limit, and a click shows what each Claude Code session costs.</p>
+      <a class="btn" href="Candlemark.dmg">Download for Mac</a>
+      <p class="fine">Free, 5 MB. For macOS 26 or later, on Apple silicon and Intel. Notarized by Apple.</p>
+    </div>
+    <div class="app"><img class="light" src="images/now-light.png" width="362" height="623" alt="Candlemark’s window: today’s cost, the 5-hour and weekly limits, and today’s sessions with their costs"><img class="dark" src="images/now-dark.png" width="362" height="623" alt="Candlemark’s window: today’s cost, the 5-hour and weekly limits, and today’s sessions with their costs"></div>
+  </div>
+
+  <section id="video">
+    <h2>See it in 77 seconds</h2>
+    <video class="film" controls playsinline preload="none" poster="images/video.jpg" width="1920" height="1080" aria-label="Presentation of Candlemark, with narration and captions"><source src="candlemark.mp4" type="video/mp4"><a href="candlemark.mp4">Watch the video</a></video>
+  </section>
+
+  <section>
+    <h2>One look tells you how much is left</h2>
+    <ul class="states"><li><div class="mb"><img class="light" src="images/menubar-fresh-light.png" width="63" height="26" alt="Full candle, 8%"><img class="dark" src="images/menubar-fresh-dark.png" width="63" height="26" alt="Full candle, 8%"></div><h3>Just started</h3><p>A little of your 5‑hour limit is used.</p></li><li><div class="mb"><img class="light" src="images/menubar-half-light.png" width="72" height="26" alt="Half candle, 52%"><img class="dark" src="images/menubar-half-dark.png" width="72" height="26" alt="Half candle, 52%"></div><h3>Halfway</h3><p>The candle is as tall as what you have left.</p></li><li><div class="mb"><img class="light" src="images/menubar-low-light.png" width="72" height="26" alt="Short orange candle, 93%"><img class="dark" src="images/menubar-low-dark.png" width="72" height="26" alt="Short orange candle, 93%"></div><h3>Almost out</h3><p>At 90% it turns orange, and you get an alert.</p></li><li><div class="mb"><img class="light" src="images/menubar-out-light.png" width="108" height="26" alt="Smoke, 1 h 48 min"><img class="dark" src="images/menubar-out-dark.png" width="108" height="26" alt="Smoke, 1 h 48 min"></div><h3>Out</h3><p>The time shows when you can use Claude again.</p></li></ul>
+  </section>
+
+  <section class="part flip">
+    <div><h2>Know where the money goes</h2>
+    <p>See the cost of each day, project and session, by week, month or year. Candlemark keeps this history after Claude Code deletes its own logs, and saves it as a PDF or JSON report.</p>
+    <p>Costs are API list prices. On a Claude plan, they show what your use would cost through the API, not what you pay.</p></div>
+    <div class="app"><img class="light" src="images/history-year-light.png" width="362" height="630" alt="History for a year: a bar for each month, a search field and the most expensive sessions" loading=lazy><img class="dark" src="images/history-year-dark.png" width="362" height="630" alt="History for a year: a bar for each month, a search field and the most expensive sessions" loading=lazy></div>
+  </section>
+
+  <section class="part">
+    <div><h2>Tips from your own sessions</h2>
+    <p>Candlemark looks for habits that cost you more, such as one long session for many tasks. Each tip lists the sessions it is based on and estimates what you could save.</p>
+    <p>Try a tip, and Candlemark compares your sessions before and after.</p></div>
+    <div class="app"><img class="light" src="images/tips-light.png" width="362" height="602" alt="The Tips screen, with one tip opened to show its reason and the sessions behind it" loading=lazy><img class="dark" src="images/tips-dark.png" width="362" height="602" alt="The Tips screen, with one tip opened to show its reason and the sessions behind it" loading=lazy></div>
+  </section>
+
+  <section class="facts">
+    <div><h2>Get started</h2>
+    <ol class="steps">
+      <li><a href="Candlemark.dmg">Download Candlemark</a>, open the file and drag the app to Applications.</li>
+      <li>Open it and look for the candle in the menu bar. There is no Dock icon.</li>
+      <li>On a Claude plan, your limits appear by themselves within a minute or so. There is nothing to set up.</li>
+    </ol>
+    <p>You need a recent Claude Code that is signed in. Costs cover Claude Code on this Mac, in the terminal and the desktop app. The limits also include your chats with Claude.</p>
+    <p>To remove Candlemark, quit it and delete the app. If you turned on <b>Also use the status line</b> in Settings, turn it off first.</p></div>
+    <div id="privacy"><h2>Your sessions stay on your Mac</h2>
+    <p>Candlemark reads files that Claude Code and the Claude desktop app already keep on your Mac. It has no account and no tracking, and never saves the text of your conversations.</p>
+    <p>Once a day, it looks for a new version on this website, which is hosted by GitHub Pages. That request contains the app’s version, and the host sees your IP address. You can turn it off in Settings, and nothing is installed until you agree.</p>
+    <p>On a Claude plan, Candlemark also asks Claude Code for your limits, every 5 minutes unless you change it. Claude Code then contacts Anthropic with your own sign-in. This uses no tokens and changes none of Claude Code’s settings. To stop it, turn off <b>Plan limits</b> in Settings.</p></div>
+  </section>
+</main>
+<footer class="in">
+  <p>Questions or problems? Write to <a href="mailto:info@developer.org.ua">info@developer.org.ua</a>.</p>
+  <p>Candlemark is an independent project. It is not made or endorsed by Anthropic. The sessions and amounts in the pictures and the video are made up. The narration is computer-generated.</p>
+</footer>
+</body>
+</html>

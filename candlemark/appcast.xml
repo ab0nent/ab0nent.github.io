@@ -7,6 +7,18 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>Candlemark</title>
         <sparkle:bundleIdentifier>app.candlemark.Candlemark</sparkle:bundleIdentifier>
         <item>
+            <title>0.0.3</title>
+            <pubDate>Mon, 28 Dec 2026 21:53:27 +0100</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>0.0.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[- Your Claude limits now appear by themselves. Candlemark asks Claude Code for them in the background, with your sign-in and no tokens, and changes none of its settings. You can turn this off in Settings.
+- The step in Claude Code's status line is now a separate option. If you already use it, it stays on.
+- The installer has a new window.
+]]></description>
+            <enclosure url="https://developer.org.ua/candlemark/updates/Candlemark-0.0.3.dmg" length="4758280" type="application/octet-stream" sparkle:edSignature="h5K9HxpirqysEX6zzj23RmoyP1lsd1tfuK+wMdvSf8k6CAxCHk4CKfsmRYxl8pqK9yVadfhI7OI/puoZM3AIBw=="/>
+        </item>
+        <item>
             <title>0.0.2</title>
             <pubDate>Mon, 28 Dec 2026 21:30:37 +0100</pubDate>
             <sparkle:version>2</sparkle:version>
@@ -35,6 +47,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 7ZXh89aTWXMFo1Ny7h40MdIqSBlEyGdaU5hcUWlm2qI4yiTOLsILGQB+zodwA7CXxtEdEgznyKVeu/TsyAR3Bw==
-length: 2227
+edSignature: Q3S+T0SMwJf+1UOLRjUKbOu99GfpJAmk2pNwN5Y/1vooEg7xEXbhItKIrHh7XGz9zWjR7wqSWpZLQX2B4ls9CQ==
+length: 3231
 -->
