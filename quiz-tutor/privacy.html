@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Tutor — Privacy Policy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Privacy Policy</h1>
+  <p class="muted">Quiz Tutor for iPhone · Last updated December 14, 2026</p>
+  <nav><a href="support.html">Support</a></nav>
+</header>
+
+<p>Quiz Tutor is a study app. You capture a question from your study material, answer it
+yourself, then check your answer and read an explanation written by an AI tutor. This policy
+explains what happens to your information.</p>
+
+<h2>The short version</h2>
+<ul>
+  <li>Quiz Tutor has no account, no analytics, no advertising and no tracking.</li>
+  <li>Photos, pictures and files never leave your device. Only the <strong>text</strong> recognized
+      in them is sent: when you tap <strong>Capture</strong>, pick a picture or a file in the app, or
+      share one to Quiz Tutor.</li>
+  <li>That text goes to the Quiz Tutor server, which has Microsoft Azure OpenAI answer it.
+      The text is not stored on the server or written to its logs.</li>
+  <li>To count free questions, the server keeps an anonymous key for your device. It never
+      learns your name, e-mail address or Apple Account.</li>
+</ul>
+
+<h2>What the app processes on your device</h2>
+<ul>
+  <li><strong>Camera.</strong> When you tap Capture, the app takes one frame from the camera
+      and reads the text in it with Apple's on-device text recognition. The image is discarded
+      right away and is never saved or sent anywhere. Nothing is read in the background.</li>
+  <li><strong>Pictures and files you choose.</strong> A screenshot or picture you pick from your
+      photo library, or a PDF or picture file you pick, is read the same way on the device (for a
+      PDF, its first page). The app sees only the item you pick, not the rest of your library.</li>
+  <li><strong>Items you share to Quiz Tutor</strong> (Share → Read with Quiz Tutor from another app:
+      a PDF, picture or text) are left in a folder only Quiz Tutor can open. The next time you open
+      the app, it asks whether to read the item; nothing is read or sent until you tap Read. An item
+      you cancel is deleted unread; one not read within ten minutes is deleted unread the next time
+      you open the app, or when you share something new; one that is read is deleted once its text
+      has been recognized.</li>
+  <li><strong>Settings</strong> (language, who answers, camera side, your confirmations) are
+      stored on the device.</li>
+  <li><strong>History</strong> (your last 10 answered questions, or 500 with Quiz Tutor Pro: the
+      question, its options, the answer, the explanation and the hint) is saved on the device only, in a file
+      iOS keeps encrypted until you first unlock the device after it starts. The app never sends it to the server or anyone else. Like
+      other app data, it is part of your device's own backups (iCloud or a computer), and it leaves the
+      device only when you export it yourself (Quiz Tutor Pro: PDF or backup file, through the share
+      sheet). Turn off "Keep history" in
+      Settings to erase it and stop saving, or tap "Clear history".</li>
+  <li><strong>The last recognized text</strong> is kept in memory only and is erased when the app
+      quits.</li>
+  <li><strong>Your own Azure key</strong>, if you use one with Quiz Tutor Pro, is stored only in
+      this device's Keychain and is sent only to your own Azure resource.</li>
+</ul>
+
+<h2>What is sent, and where</h2>
+<p>Before anything is sent, the app asks you to allow sending question text. After that, each
+time you ask about a question (you tap Capture, pick a picture or file, or tap Read for an item
+you shared to it), the app sends over an encrypted (HTTPS) connection:</p>
+<ul>
+  <li><strong>To the Quiz Tutor server</strong> (run by the developer in Microsoft Azure, in the
+      European Union): the recognized text; how many answers the question asks for; how long the
+      explanation should be and the language to write it in (your Explanation settings); a signature
+      made with an App Attest key, which proves the request comes from the real app on a real
+      device; a DeviceCheck token from Apple; and, if you subscribe to Quiz Tutor Pro, your
+      subscription transaction as Apple signed it (plan, dates, price and transaction ID; no
+      name, Apple Account or payment details), also after the subscription has ended, so the
+      questions you bought in packs can still be used; and when you buy a question pack, its
+      transaction too.</li>
+  <li><strong>To Microsoft Azure OpenAI</strong>, from the server: the recognized text and the
+      tutor instructions, to produce the answer. Microsoft does not use this data to train its
+      models. Microsoft may keep it for up to 30 days to detect abuse of its service, under its own
+      terms, and then deletes it; the developer has no access to it. See <a href="https://learn.microsoft.com/legal/cognitive-services/openai/data-privacy">Data,
+      privacy and security for Azure OpenAI</a>.</li>
+  <li><strong>With your own Azure key</strong> (Quiz Tutor Pro): the text goes straight from your
+      device to your own Azure OpenAI resource, under your agreement with Microsoft. The Quiz
+      Tutor server is not involved.</li>
+</ul>
+<p>Avoid capturing personal information, such as names or ID numbers, along with a question.</p>
+<p><strong>Reporting an answer.</strong> Under an answer, "Report a problem with this answer" opens
+your own mail app with a message to the developer holding the question, its options, the answer,
+the explanation and the hint. "Report a problem with this hint" does the same with only the
+question, its options and the hint. You can change it before sending, and nothing is sent unless you send it.</p>
+
+<h2>What the server keeps</h2>
+<ul>
+  <li><strong>Not the text.</strong> The question text and the answer are not stored or logged.
+      To avoid counting a question twice when the connection drops, the server keeps a one-way
+      hash (SHA-256) of the last question's text for each device, never the text itself, and
+      deletes it within about an hour.</li>
+  <li><strong>Your device's App Attest key and question count</strong>: how many free questions
+      are left, and for Quiz Tutor Pro how many questions were asked this month, how many bought
+      questions are left. These are
+      deleted after 12 months without use, unless bought questions are left.</li>
+  <li><strong>Question packs</strong> you buy: the pack's transaction ID and the subscription it
+      was added to, so it is added only once.</li>
+  <li><strong>Two DeviceCheck bits</strong> that Apple stores for your device, so reinstalling the
+      app doesn't reset the free questions.</li>
+  <li><strong>Refund notices</strong> from Apple about Quiz Tutor Pro, keyed by a hash of the
+      transaction ID.</li>
+  <li><strong>Technical logs</strong> for 30 days: for each question its size, outcome, the AI
+      model used, the number of tokens and the free questions left. Never the text
+      of a question or its answer.</li>
+</ul>
+
+<h2>Purchases</h2>
+<p>Quiz Tutor Pro and its question packs are sold by Apple through the App Store. Apple handles payment; the developer
+never sees your payment details or Apple Account. Manage or cancel the subscription in your
+Apple Account settings.</p>
+
+<h2>Children</h2>
+<p>Quiz Tutor is not directed at children under 13, and is rated 13+ on the App Store. It doesn't
+knowingly collect personal information from children.</p>
+
+<h2>Deleting your data</h2>
+<ul>
+  <li>Settings → "Clear history" erases History; turning off "Keep history" erases it and stops
+      saving. Deleting the app removes History, its settings and your own Azure key.</li>
+  <li>The server's question count for your device is deleted automatically after 12 months
+      without use. To have it deleted sooner, write to the address below; since the server
+      doesn't know who you are, include the date and approximate time of your last question.</li>
+</ul>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be posted on this page with a new date. If
+the app ever starts sending data anywhere else, it will ask for your permission first.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy: <a href="mailto:info@developer.org.ua">info@developer.org.ua</a></p>
+
+<footer class="muted">Quiz Tutor is an independent app. Microsoft and Azure are trademarks of the
+Microsoft group of companies.</footer>
+</main>
+</body>
+</html>
