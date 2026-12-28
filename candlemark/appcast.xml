@@ -1,0 +1,27 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Candlemark</title>
+        <sparkle:bundleIdentifier>app.candlemark.Candlemark</sparkle:bundleIdentifier>
+        <item>
+            <title>0.0.1</title>
+            <pubDate>Mon, 28 Dec 2026 21:23:41 +0100</pubDate>
+            <sparkle:version>1</sparkle:version>
+            <sparkle:shortVersionString>0.0.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[The first public version of Candlemark:
+
+- Today's cost and your Claude plan limits in the menu bar
+- History by week, month and year, with PDF and JSON reports
+- Tips for spending less, based on your own sessions
+- Alerts before you reach a limit and when it resets
+- New versions are offered in the app
+]]></description>
+            <enclosure url="https://developer.org.ua/candlemark/updates/Candlemark-0.0.1.dmg" length="4137716" type="application/octet-stream" sparkle:edSignature="Xot4XiTCqPFGjIdOdq4XkYK6QKLCWDi8+bzkMsLdP3OyHtzyMNx3y0MbJBHqwVj43/wSNL+qXyqCVTCMSTTmAA=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: MHUnrXY9QHvHcVL+vsBCxIeSosDIoOR/xwTSFQCL9qKp3jlT+P3HVTcacN3J4COmiixtL+uWfEK/zsTKmlOdBg==
+length: 1497
+-->
