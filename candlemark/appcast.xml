@@ -7,6 +7,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>Candlemark</title>
         <sparkle:bundleIdentifier>app.candlemark.Candlemark</sparkle:bundleIdentifier>
         <item>
+            <title>0.0.6</title>
+            <pubDate>Tue, 29 Dec 2026 09:44:10 +0100</pubDate>
+            <sparkle:version>6</sparkle:version>
+            <sparkle:shortVersionString>0.0.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[- If Claude Code isn't on your Mac, History and Tips now say so too, instead of showing $0.00 and "No new tips right now."
+]]></description>
+            <enclosure url="https://developer.org.ua/candlemark/updates/Candlemark-0.0.6.dmg" length="4769891" type="application/octet-stream" sparkle:edSignature="yeVFUL/CK77S0qRbPoPkk2WsBdT4iTyYDQkNfrYmAQeylz9NVYkx20ev9cnNvyqfTGcTynQQ4pdNlXsykRwfAQ=="/>
+        </item>
+        <item>
             <title>0.0.5</title>
             <pubDate>Tue, 29 Dec 2026 09:23:35 +0100</pubDate>
             <sparkle:version>5</sparkle:version>
@@ -26,21 +36,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 ]]></description>
             <enclosure url="https://developer.org.ua/candlemark/updates/Candlemark-0.0.4.dmg" length="4755343" type="application/octet-stream" sparkle:edSignature="bylZI3a7J7U2uKhhOC8smi5XN4XR3bf6OgxFpN7BiW82O7EBgrsDO6gGjuw/eJRbfC72tqkTBmkQmVUpCuAsAw=="/>
         </item>
-        <item>
-            <title>0.0.3</title>
-            <pubDate>Mon, 28 Dec 2026 21:53:27 +0100</pubDate>
-            <sparkle:version>3</sparkle:version>
-            <sparkle:shortVersionString>0.0.3</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[- Your Claude limits now appear by themselves. Candlemark asks Claude Code for them in the background, with your sign-in and no tokens, and changes none of its settings. You can turn this off in Settings.
-- The step in Claude Code's status line is now a separate option. If you already use it, it stays on.
-- The installer has a new window.
-]]></description>
-            <enclosure url="https://developer.org.ua/candlemark/updates/Candlemark-0.0.3.dmg" length="4758280" type="application/octet-stream" sparkle:edSignature="h5K9HxpirqysEX6zzj23RmoyP1lsd1tfuK+wMdvSf8k6CAxCHk4CKfsmRYxl8pqK9yVadfhI7OI/puoZM3AIBw=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: iR+2C6o41I0l22hXiSgpu8kvBXuawzj6v7WhXl/LnPwGKcBOCudrrGfOQd919jflOaKUKAqPpLwdvq5nUw+eBg==
-length: 3151
+edSignature: MreNFQuBh6sxiPhZjG5Zm2EmvyFkNuWewBbSI/o4Kz4EbA+o4uUqDmaWdbePeq7t4O4ayI67dZ6GejZgJ+OFBQ==
+length: 2933
 -->

@@ -1,0 +1,1 @@
+- If Claude Code isn't on your Mac, History and Tips now say so too, instead of showing $0.00 and "No new tips right now."
