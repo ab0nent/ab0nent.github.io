@@ -1,0 +1,1 @@
+- If Claude Code isn't on your Mac, Candlemark now says so and links to the install guide, instead of showing $0.00 and an error about your limits.

@@ -7,6 +7,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>Candlemark</title>
         <sparkle:bundleIdentifier>app.candlemark.Candlemark</sparkle:bundleIdentifier>
         <item>
+            <title>0.0.5</title>
+            <pubDate>Tue, 29 Dec 2026 09:23:35 +0100</pubDate>
+            <sparkle:version>5</sparkle:version>
+            <sparkle:shortVersionString>0.0.5</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[- If Claude Code isn't on your Mac, Candlemark now says so and links to the install guide, instead of showing $0.00 and an error about your limits.
+]]></description>
+            <enclosure url="https://developer.org.ua/candlemark/updates/Candlemark-0.0.5.dmg" length="4767272" type="application/octet-stream" sparkle:edSignature="b7siNWQTqtals9gSSDdRDXdDQDNpmsjUF/+tcQ8T8aMfQqrk6cBa8UY2rnsrY144kCIC3Hk638IjRVTIC+GXAg=="/>
+        </item>
+        <item>
             <title>0.0.4</title>
             <pubDate>Tue, 29 Dec 2026 08:39:07 +0100</pubDate>
             <sparkle:version>4</sparkle:version>
@@ -28,19 +38,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 ]]></description>
             <enclosure url="https://developer.org.ua/candlemark/updates/Candlemark-0.0.3.dmg" length="4758280" type="application/octet-stream" sparkle:edSignature="h5K9HxpirqysEX6zzj23RmoyP1lsd1tfuK+wMdvSf8k6CAxCHk4CKfsmRYxl8pqK9yVadfhI7OI/puoZM3AIBw=="/>
         </item>
-        <item>
-            <title>0.0.2</title>
-            <pubDate>Mon, 28 Dec 2026 21:30:37 +0100</pubDate>
-            <sparkle:version>2</sparkle:version>
-            <sparkle:shortVersionString>0.0.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[This version tests updating from inside the app. Nothing else has changed.
-]]></description>
-            <enclosure url="https://developer.org.ua/candlemark/updates/Candlemark-0.0.2.dmg" length="4137722" type="application/octet-stream" sparkle:edSignature="HqmqaXYDQEwZY+rHaDFxB99n3ctLmev35wgjMFNEgv4eVCRRCB6XQyDtBjfrSOQbY1xAoOM2fL/RPQidMudzAQ=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: Is4irYRMMoa6fVZMmnFCMgZ5gIYmh+nroXvnZEnBZXSElB+wFqPl9y4n/OuqftoX5L1j6/CKFQRbDniBLyPHDA==
-length: 3078
+edSignature: iR+2C6o41I0l22hXiSgpu8kvBXuawzj6v7WhXl/LnPwGKcBOCudrrGfOQd919jflOaKUKAqPpLwdvq5nUw+eBg==
+length: 3151
 -->
