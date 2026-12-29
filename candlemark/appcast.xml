@@ -7,6 +7,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>Candlemark</title>
         <sparkle:bundleIdentifier>app.candlemark.Candlemark</sparkle:bundleIdentifier>
         <item>
+            <title>0.0.4</title>
+            <pubDate>Tue, 29 Dec 2026 08:39:07 +0100</pubDate>
+            <sparkle:version>4</sparkle:version>
+            <sparkle:shortVersionString>0.0.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[- The note below your limits about how they are updated is gone. You can still change how often Candlemark updates them, or turn them off, in Settings.
+]]></description>
+            <enclosure url="https://developer.org.ua/candlemark/updates/Candlemark-0.0.4.dmg" length="4755343" type="application/octet-stream" sparkle:edSignature="bylZI3a7J7U2uKhhOC8smi5XN4XR3bf6OgxFpN7BiW82O7EBgrsDO6gGjuw/eJRbfC72tqkTBmkQmVUpCuAsAw=="/>
+        </item>
+        <item>
             <title>0.0.3</title>
             <pubDate>Mon, 28 Dec 2026 21:53:27 +0100</pubDate>
             <sparkle:version>3</sparkle:version>
@@ -28,25 +38,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 ]]></description>
             <enclosure url="https://developer.org.ua/candlemark/updates/Candlemark-0.0.2.dmg" length="4137722" type="application/octet-stream" sparkle:edSignature="HqmqaXYDQEwZY+rHaDFxB99n3ctLmev35wgjMFNEgv4eVCRRCB6XQyDtBjfrSOQbY1xAoOM2fL/RPQidMudzAQ=="/>
         </item>
-        <item>
-            <title>0.0.1</title>
-            <pubDate>Mon, 28 Dec 2026 21:23:41 +0100</pubDate>
-            <sparkle:version>1</sparkle:version>
-            <sparkle:shortVersionString>0.0.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[The first public version of Candlemark:
-
-- Today's cost and your Claude plan limits in the menu bar
-- History by week, month and year, with PDF and JSON reports
-- Tips for spending less, based on your own sessions
-- Alerts before you reach a limit and when it resets
-- New versions are offered in the app
-]]></description>
-            <enclosure url="https://developer.org.ua/candlemark/updates/Candlemark-0.0.1.dmg" length="4137716" type="application/octet-stream" sparkle:edSignature="Xot4XiTCqPFGjIdOdq4XkYK6QKLCWDi8+bzkMsLdP3OyHtzyMNx3y0MbJBHqwVj43/wSNL+qXyqCVTCMSTTmAA=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: Q3S+T0SMwJf+1UOLRjUKbOu99GfpJAmk2pNwN5Y/1vooEg7xEXbhItKIrHh7XGz9zWjR7wqSWpZLQX2B4ls9CQ==
-length: 3231
+edSignature: Is4irYRMMoa6fVZMmnFCMgZ5gIYmh+nroXvnZEnBZXSElB+wFqPl9y4n/OuqftoX5L1j6/CKFQRbDniBLyPHDA==
+length: 3078
 -->

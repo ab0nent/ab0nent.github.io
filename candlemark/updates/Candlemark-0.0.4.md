@@ -1,0 +1,1 @@
+- The note below your limits about how they are updated is gone. You can still change how often Candlemark updates them, or turn them off, in Settings.
